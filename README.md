@@ -23,12 +23,11 @@ it — read it before moving anything above the fold.
 | `src/posts/*.svx` | **Blog posts.** mdsvex (Markdown + Svelte), compiled at build time. |
 | `src/lib/posts.ts` | Reads the posts, sorts them, derives tags and neighbours. |
 | `src/lib/data/site.ts` | Identity, navigation, contact channels. |
-| `src/lib/data/resume.ts` | Experience / education / projects / skills, transcribed from `resume.tex`. |
+| `src/lib/data/resume.ts` | Experience / education / projects / skills, as shown on the site. |
 | `src/routes/+page.svelte` | **The writing index.** Lead post + archive + tag filter. |
 | `src/routes/blog/+server.ts` | 301s `/blog` → `/`. The only non-prerendered route. |
 | `src/lib/components/` | Header, Footer, Rail, ArticleRow, Icon, Seo. |
-| `resume.tex` | Source of the downloadable CV. Bilingual via the `\bi{}` macro. |
-| `scripts/build-cv.mjs` | Compiles `resume.tex` → `static/resume-en.pdf`. Run locally. |
+| `static/resume-en.pdf` | The downloadable CV. Not built from this repo. |
 | `scripts/build-og-images.mjs` | Rasterises each `static/img/<postname>/cover.svg` (plus `og.svg`) → `.png` for social previews. |
 | `src/routes/impressum/` | Impressum under § 5 DDG / § 18 Abs. 2 MStV. In German, deliberately. |
 | `src/routes/datenschutz/` | Datenschutzerklärung under Art. 13 DSGVO. German, for the same reason. |
@@ -93,7 +92,6 @@ npm run dev       # Vite dev server
 npm run build     # type-checks Worker bindings, then builds
 npm run preview   # serves the real Pages output via `wrangler pages dev`
 npm run check     # wrangler types --check + svelte-check
-npm run cv        # recompiles static/resume-en.pdf from resume.tex
 npm run og        # rasterises each static/img/<postname>/cover.svg to .png for link previews
 ```
 
@@ -104,17 +102,10 @@ if it isn't there.
 
 ### Updating the CV
 
-`static/resume-en.pdf` is **committed**, because Cloudflare's Pages build image has no LaTeX
-toolchain and cannot produce it. After editing `resume.tex`:
-
-```sh
-npm run cv
-git add resume.tex static/resume-en.pdf && git commit -m "cv: update"
-```
-
-Requires a local LaTeX distribution (MiKTeX or TeX Live) with `pdflatex` on `PATH`. Keep
-`src/lib/data/resume.ts` in step — it is the site's copy of the same content, deliberately
-decoupled so the web version can be less terse than a one-page CV.
+`static/resume-en.pdf` is a committed file; this repo has no CV source or build step. To
+update it, replace the file with a version that carries no street address or phone number,
+then commit it. `src/lib/data/resume.ts` holds the CV content shown on the site and is edited
+by hand.
 
 ## Before you go live
 

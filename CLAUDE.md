@@ -15,7 +15,6 @@ npm run check    # wrangler types --check + svelte-check
 npm run build    # wrangler types --check + vite build
 npm run preview  # serves the real Pages output through wrangler
 npm run og       # rasterise static/img/<post>/cover.svg → cover.png (needs playwright)
-npm run cv       # resume.tex → static/resume-en.pdf (needs local pdflatex)
 npm run gen      # regenerate worker-configuration.d.ts from wrangler.jsonc
 ```
 
@@ -103,12 +102,12 @@ Two traps worth knowing up front:
 - Runes mode is forced project-wide (`compilerOptions.runes` in `svelte.config.js`), so
   use `$props`/`$state`/`$derived`, never the legacy `export let` / `$:` forms.
 - `src/lib/data/site.ts` is the single source of identity, nav and contact links.
-  `src/lib/data/resume.ts` mirrors `resume.tex` and is kept in step by hand.
+  `src/lib/data/resume.ts` holds the CV content shown on the site.
 
 ## Repo conventions
 
-- `static/resume-en.pdf` and the `og` PNGs are **committed build artefacts** — the
-  Cloudflare build image can produce neither.
+- `static/resume-en.pdf` is a committed file that this repo does not build. The `og` PNGs
+  are **committed build artefacts** — the Cloudflare build image cannot produce them.
 - `.claude/worktrees/` is gitignored; committing one breaks the Cloudflare build with
   "No url found for submodule path".
 - Tabs for indentation, single quotes, no semicolon-free style — match the file you're in.

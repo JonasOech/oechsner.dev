@@ -83,7 +83,7 @@ export const contacts = [
 	}
 ];
 
-/** Compiled from `resume.tex` — see `npm run cv`. */
+/** The downloadable CV, served from `static/`. */
 export const cvPath = '/resume-en.pdf';
 
 /**

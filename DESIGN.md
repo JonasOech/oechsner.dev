@@ -719,7 +719,7 @@ switched off and the element shown outright.
 8. **Don't** add a fourth font family, and never set body copy in Playfair Display.
 9. **Don't** style `:focus` and `:hover` identically, and never `outline: none` without an
    accompanying `box-shadow` ring.
-10. **Don't** ship the street address or phone number from `resume.tex` to any portfolio page.
+10. **Don't** ship the street address or phone number from the CV to any portfolio page.
     Home, About, Blog, and Contact carry email, GitHub, and LinkedIn only. `/impressum` is the
     single, legally mandated exception — § 5 DDG requires a *ladungsfähige Anschrift* there,
     and an email address alone does not satisfy it. Keep those details in `impressum` in

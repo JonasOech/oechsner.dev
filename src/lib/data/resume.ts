@@ -1,9 +1,6 @@
 /**
- * Content transcribed from `resume.tex` (English branch of the `\bi{}` macro).
- *
- * `resume.tex` stays the source of truth for the PDF; this file is the source of
- * truth for the site. When you edit one, edit the other — they are intentionally
- * decoupled so the web copy can breathe a little more than a one-page CV allows.
+ * CV content shown on the site. The downloadable PDF (`static/resume-en.pdf`) is a separate
+ * file and does not update from this.
  */
 
 export type Entry = {

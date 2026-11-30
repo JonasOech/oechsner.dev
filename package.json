@@ -11,7 +11,6 @@
 		"check": "wrangler types --check && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"gen": "wrangler types",
-		"cv": "node scripts/build-cv.mjs",
 		"og": "node scripts/build-og-images.mjs"
 	},
 	"devDependencies": {
