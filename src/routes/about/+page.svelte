@@ -32,7 +32,7 @@
 				<Icon name="arrow-right" />
 				Get In Touch
 			</a>
-			<a class="btn btn--secondary" href={cvPath} download>
+			<a class="btn btn--secondary" href={cvPath}>
 				<Icon name="arrow-down" />
 				Download CV
 			</a>

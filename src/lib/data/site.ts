@@ -83,8 +83,8 @@ export const contacts = [
 	}
 ];
 
-/** The downloadable CV, served from `static/`. */
-export const cvPath = '/resume-en.pdf';
+/** The downloadable CV, published from the separate `Lebenslauf` repo. */
+export const cvPath = 'https://cv.oechsner.dev/resume-en.pdf';
 
 /**
  * Revision date for the Datenschutzerklärung. The text itself lives in

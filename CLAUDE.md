@@ -106,8 +106,10 @@ Two traps worth knowing up front:
 
 ## Repo conventions
 
-- `static/resume-en.pdf` is a committed file that this repo does not build. The `og` PNGs
-  are **committed build artefacts** — the Cloudflare build image cannot produce them.
+- The downloadable CV lives in the separate `Lebenslauf` repo (`cv.oechsner.dev`); don't add
+  a copy here.
+- The `og` PNGs are **committed build artefacts** — the Cloudflare build image cannot
+  produce them.
 - `.claude/worktrees/` is gitignored; committing one breaks the Cloudflare build with
   "No url found for submodule path".
 - Tabs for indentation, single quotes, no semicolon-free style — match the file you're in.

@@ -1,6 +1,6 @@
 /**
- * CV content shown on the site. The downloadable PDF (`static/resume-en.pdf`) is a separate
- * file and does not update from this.
+ * CV content shown on the site. The downloadable PDF is published from the separate
+ * `Lebenslauf` repo and does not update from this.
  */
 
 export type Entry = {

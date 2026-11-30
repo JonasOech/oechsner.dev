@@ -27,7 +27,7 @@ it — read it before moving anything above the fold.
 | `src/routes/+page.svelte` | **The writing index.** Lead post + archive + tag filter. |
 | `src/routes/blog/+server.ts` | 301s `/blog` → `/`. The only non-prerendered route. |
 | `src/lib/components/` | Header, Footer, Rail, ArticleRow, Icon, Seo. |
-| `static/resume-en.pdf` | The downloadable CV. Not built from this repo. |
+| `_redirects` | Sends the old `/resume-en.pdf` address to `cv.oechsner.dev`. |
 | `scripts/build-og-images.mjs` | Rasterises each `static/img/<postname>/cover.svg` (plus `og.svg`) → `.png` for social previews. |
 | `src/routes/impressum/` | Impressum under § 5 DDG / § 18 Abs. 2 MStV. In German, deliberately. |
 | `src/routes/datenschutz/` | Datenschutzerklärung under Art. 13 DSGVO. German, for the same reason. |
@@ -102,10 +102,10 @@ if it isn't there.
 
 ### Updating the CV
 
-`static/resume-en.pdf` is a committed file; this repo has no CV source or build step. To
-update it, replace the file with a version that carries no street address or phone number,
-then commit it. `src/lib/data/resume.ts` holds the CV content shown on the site and is edited
-by hand.
+The downloadable CV is not part of this repo. The separate `Lebenslauf` repo publishes it to
+<https://cv.oechsner.dev/resume-en.pdf> on every push to its `main`, so a CV update needs no
+change here. `src/lib/data/resume.ts` holds the CV content shown on the site and is edited by
+hand.
 
 ## Before you go live
 
