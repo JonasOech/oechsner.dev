@@ -130,6 +130,44 @@ Let's define *cool* items to be above this baseline of $\approx67\%$ and *(un)co
 
 ## Popular disagreements
 
+I wanted to use my chance to answer of *the most dividing questions of the modern world*. I hid a few of them in the deck: pineapple on pizza, Mountain or Beach Vacation, dogs or cats and so much more. Since every card was judged on its own, nobody found out they were voting in a battle.
+
+*How to read the chart*: the dot is the share of up-votes an item got. With only about 30 votes per item, the data is noisy, so the bar around it shows where the true value most likely lies (95% Confidence interval). If two bars overlap, You can't confidently decide a winner. The dashed line is the baseline from [above](#what-is-cool).
+
+<Battles path="ranking-everything-battles.csv" {...battles} caption="Share of up-votes per item, with its [95% Wilson interval. The dashed line is the ≈67% baseline; overlapping bars are ties." />
+These are the average upvotes per Item. The white bar represents the [95% wilson interval](#)
+
+Some Insights I gathered, but feel free to explore the data above on your own!
+
+**Pineapple loses.** Pizza without pineapple got 89% up-votes, pizza with pineapple 28%. Of the 31 people who saw both, 21 liked the plain one only. Just 3 went the other way.
+
+**Dark mode wins**, 91% to 49%. 16 people liked dark mode only, 3 light mode only, and not a single one disliked both.
+
+**Linux > Windows > macOS**, with 75%, 53% and 26%. Of the 29 people who saw both Linux and macOS, 15 liked Linux only. Nobody liked macOS only. Before Mac users close the tab: a lot of my players study computer science (see [Limitations](#limitations)).
+
+**Claude leads the LLMs**, but only Gemini is clearly behind it: 58% against 29%, and 10 people liked Claude but not Gemini, none the reverse. ChatGPT and DeepSeek sit in between at 41% each, too close to call.
+
+**Minecraft** is the one game everybody agrees on: 31 up-votes out of 32. At the other end, Apex Legends got 16%, the lowest of any item in the chart. Yes, that is below an *8 am lecture* (18%).
+
+**Smell is the sense you'd give up.** Smelling got 73%, every other sense is above 85%, with hearing on top at 97%. 8 people liked hearing but not smelling, none the reverse.
+
+**Yellow** is the only colour below the baseline (47%). Green came out on top with 82%.
+
+**Winter beats summer**, 91% to 79%. The bars overlap, so the chart alone can't call it. But among the 28 people who voted on both, 6 liked winter only and none summer only. A hint, not a verdict: I'll test it properly in [Hidden experiments](#hidden-experiments).
+
+### Too close to call
+
+- **Android vs iPhone**: 56% vs 49%. 12 people liked Android only, 8 iPhone only. A tie.
+- **Dogs vs cats**: 79% vs 74%. 3 people liked dogs only, 3 cats only. The most perfect tie in the data; 20 people simply liked both.
+- **Beach vs mountains**: 93% vs 94%, 2 vs 2. People just like vacation.
+- **Coffee vs tea**: tea leads 79% to 61%, and 9 people liked tea only against 3 for coffee. Leaning tea, but not enough votes to settle it.
+
+### No disagreement at all
+
+Some battles weren't battles. All three brainrot items stayed under 40% (Skibidi Toilet 31%, Tung Tung Sahur 34%, Trallalero 39%), and cocaine (29%) and fentanyl (31%) were rejected about equally. Which still means 11 people up-voted fentanyl.
+
+One caveat for the whole section: I picked some of these match-ups after seeing the data, and with this many comparisons one or two "wins" could be luck. The big ones (pineapple, dark mode, Linux vs macOS) are far too lopsided for that.
+
 <div class="todo">
 
 Working title. The fun section, for non-technical readers.
@@ -484,4 +522,4 @@ But everyone knows coffee is so much better
 - The Uni Würzburg Student Union for letting me market on their discord server.
 
 ## AI Notice 
-No AI was used during the writing of this text. However, AI assisted while building the webapp, helping with data analysation (Especially MCA) and consulting me on the mathematical research behind it.
+No AI was used during the writing of this text. However, AI assisted while building the webapp, helping with data analysation (Especially MCA) and consulting me on the mathematical research behind it. AI asisted by keeping track of project status and missing sections. I also automatically checked all my claims with AI.
