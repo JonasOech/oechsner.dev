@@ -18,6 +18,7 @@ ai: false
 	import ClusterScatter3D from '$lib/components/ranking/ClusterScatter3D.svelte';
 	import DataFrame from '$lib/components/ranking/DataFrame.svelte';
 	import Stats from '$lib/components/ranking/Stats.svelte';
+	import Battles from '$lib/components/ranking/Battles.svelte';
 
 	const stats = [
 		{ value: 50, label: 'users' },
@@ -30,9 +31,21 @@ ai: false
 
   // Settings for the table in what went wrong
 	const votesTable = {
-		labels: { up: 'Up', down: 'Down', n: 'Votes', ratio: 'Up ratio', vranish: 'Vranish', florbish: 'Florbish', Sum: 'All items' },
+		labels: { up: 'Up', down: 'Down', n: 'Votes', ratio: 'Up ratio', vranistan: 'Vranistan', florbish: 'Florbish', Sum: 'All items' },
 		format: { ratio: 'percent' },
 		highlight: [['florbish', 'ratio']]
+	};
+	// Settings for the dot plots in Popular disagreements
+	const battles = {
+		groups: ['Pizza', 'OS', 'LLMs', 'Looks', 'Phone', 'Drink', 'Animals', 'Vacation', 'Concepts', 'Games', 'Brainrot', 'Colors', 'Senses', 'Drugs'],
+		groupLabels: { Looks: 'Dark or light', Drink: 'Coffee or tea', Animals: 'Dogs or cats', Concepts: 'Seasons' },
+		itemLabels: {
+			'pizza-without-pineapple': 'Without pineapple', 'pizza-with-pineapple': 'With pineapple',
+			macos: 'macOS', chatgpt: 'ChatGPT', deepseek: 'DeepSeek', iphone: 'iPhone',
+			'gta-5': 'GTA V', cs2: 'CS2', 'tung-tung-tung-sahur': 'Tung Tung Sahur',
+			'trallalero-trallala': 'Trallalero', e67b29: 'Orange', '8-am-lecture': '8 am lecture'
+		},
+		baseline: -1
 	};
 	const baseline = {
 		labels: { up: 'Up', down: 'Down', n: 'Votes', ratio: 'Up ratio', vranistan: 'Vranistan', florbish: 'Florbish', Sum: 'All items' },
@@ -113,7 +126,6 @@ Let's define *cool* items to be above this baseline of $\approx67\%$ and *(un)co
 
 
 </div>
-
 
 
 ## Popular disagreements
@@ -360,7 +372,7 @@ For each item, an exact binomial test checks whether its like rate differs from 
 ```python
 from scipy.stats import binomtest, false_discovery_control
 
-baseline = 0.77
+baseline = 0.67
 items = stats.drop(index="Sum")   # don't test the Sum row
 
 p = items.apply(
@@ -371,15 +383,38 @@ p = items.apply(
 stats = stats.assign(
     p_value=p,
     p_adj=pd.Series(false_discovery_control(p), index=p.index),  # Benjamini–Hochberg
+)
 ```
 
-<div class="todo">
+### <span id=wilson class='def'>The Wilson Interval</span>
+> I used this primarily when comparing different item scores. 
 
-- **Fix** · the code block is missing the closing `)` of `stats.assign(`, and still has `baseline = 0.77` (→ Baseline)
-- **Suggested** · one line on independence: one device votes on many items (→ Limitations)
+<figure>
+	<img src="/img/ranking-everything/wilsondist.png" 
+  alt="An example for the wilson interval based on Coffee and tea" />
+	<!-- <figcaption>The Visualisation from above, with a handdrawn probability distribution on top.</figcaption> -->
+</figure>
 
+The **Wilson Interval** is a type of Confidence interval. It's important to realize the true value often differs to the measured one. A $p$ Confidence interval $C$ for a Variable suggests the true value for $V$ lies in a certain range, with probability $p$. We write it as function: $$C_{p}: V \mapsto \set{a,b | a,b \in [0,1] \land a<b}$$.
 
+For intuition purposes, I'll use an Example: my recorded coolness of pizza is 93%, and its confidence interval is from 77% to 98%. I can say with 95% certainty that between 77% to 98% of people actually like pizza. (This of course assumes perfect participant distribution and a scientific experiment setup, both of which I could not provide)
+
+This also explains why overlapping bars means a tie. Note the following Example:
+<figure>
+	<img src="/img/ranking-everything/wilsontie.png" 
+  alt="An example for the wilson interval based on Coffee and tea" />
+	<!-- <figcaption>The Visualisation from above, with a handdrawn probability distribution on top .</figcaption> -->
+</figure>
+
+Assume the red lines are the actual coolness of the items. In this case, coffee would win over tea. It's unlikely, but entirely possible within the predefined $p$. Thus, we can't say for sure and call it a tie. **Thie experiment provides no sufficient information to find a significant difference in coolness between coffee and tea.** 
+
+<div class = "todo"> 
+But everyone knows coffee is so much better
 </div>
+
+
+
+
 
 ### <span id=phi class='def'>Correlation</span>
 
