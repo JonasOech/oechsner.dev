@@ -4,7 +4,7 @@ date: '2026-11-03'
 summary: >-
   A tinder-like app for judging literally everything. Will be used to conduct A/B tests, analyse user behaviour and find opinion clustors. Does your opinion on the Rosetta Stone correlate with if you like Pineapple on pizza?
 tags: ['experiment', 'sidequest']
-running: true
+running: false
 hero: true
 nerdyness: 2
 cover: /img/ranking-everything/cover.svg
@@ -170,13 +170,11 @@ One caveat for the whole section: I picked some of these match-ups after seeing 
 
 <div class="todo">
 
-Working title. The fun section, for non-technical readers.
+- **AI-drafted** · the prose in this section was written by Claude from `battles.csv` and the paired counts in `data.db` (55 devices; per-item totals match the CSV). Rewrite it in your own words, or change `ai: false` and the AI Notice, before publishing
+- **Fix** · `groupLabels` calls the Concepts panel "Seasons", but it also holds the 8 am lecture
+- **Planned** · the "liked one only" counts are McNemar's discordant pairs (paired p-values: pineapple 0.0003, Linux/macOS 0.0001, Claude/Gemini 0.002, dark mode 0.004, hearing/smelling 0.008, winter/summer 0.03, coffee/tea 0.15, Android/iPhone 0.50, dogs/cats 1.0). Run them formally in Hidden experiments and keep the numbers here in step
+- **Suggested** · winter vs summer (p = 0.03) won't survive a multiple-comparison correction over ~25 pairs: keep it framed as a hint
 
-- **Done** · `battles` dict, like ratio per item per group (cell 6). Not in the post yet
-- **Goes here** · the groups with a story: Pizza (with pineapple 28 % · without 91 %), OS (Linux 76 · Windows 52 · macOS 28), LLMs (Claude 61 · DeepSeek 45 · ChatGPT 42 · Gemini 32), Dark / light mode (93 · 52), Android / iPhone (57 · 48), Coffee / Tea (61 · 80), Summer / Winter (76 · 93), Cats / Dogs (74 · 80), Games (Minecraft 96 … Apex Legends 17), Brainrot (all three under 45)
-- **Suggested** · one dot plot per group with intervals, not bars. At ~30 votes a gap under ~20 points is noise: say which match-ups are real and which are ties (Android / iPhone, Cats / Dogs, Beach / Mountain look like ties)
-- **Suggested** · compare within people, not between counts: only devices that voted on both items (McNemar, next section)
-- **Suggested** · one line on who the crowd is (CS students, hence Linux 76 % and macOS 28 %), linking to Limitations
 
 </div>
 
@@ -333,12 +331,12 @@ Working title. The most technical main section, where the post's ramp ends.
 	<figcaption>The image I used for Florbish. Bacteria seems to have a negative effect on the votes, people seem to assume it's harmful.</figcaption>
 </figure>
 
-<DataFrame path="ranking-everything-baselines.csv" {...votesTable} />
+<DataFrame path="ranking-everything-baselines-with-florbish.csv" {...votesTable} />
 
 <div class="todo">
 
 - **Done** · Florbish's photo (bacteria under a microscope) → 26 % vs Vranistan's 54 %: the picture was judged, not the word
-- **Fix** · both tables in the post read `ranking-everything-baselines.csv`, which has no Florbish row any more (cell 27 drops it), so `highlight: [['florbish', 'ratio']]` points at nothing. Export a second CSV with Florbish for this table
+- **Done** · this table reads `ranking-everything-baselines-with-florbish.csv` (the notebook exports it next to `baselines.csv`), so the Florbish highlight has a row again
 - **Goes here** · the rest of the list: early votes have no thinking time or position (the columns came later) · `location` backfilled as DE · late items met at the end of the stack · a device is not a person (cleared storage, second phone, shared phone) · your own test votes, if any
 - **Planned** · data quality: outliers in thinking time (notebook heading "Data Quality")
 - **Suggested** · flag devices with a median thinking time under ~0.5 s (mashing) or long one-sided runs, rerun the headline results without them, report whether anything changes
@@ -430,7 +428,7 @@ stats = stats.assign(
 <figure>
 	<img src="/img/ranking-everything/wilsondist.png" 
   alt="An example for the wilson interval based on Coffee and tea" />
-	<!-- <figcaption>The Visualisation from above, with a handdrawn probability distribution on top.</figcaption> -->
+	<figcaption>The Visualisation from above, with a handdrawn approximation of the estimated probability distribution.</figcaption>
 </figure>
 
 The **Wilson Interval** is a type of Confidence interval. It's important to realize the true value often differs to the measured one. A $p$ Confidence interval $C$ for a Variable suggests the true value for $V$ lies in a certain range, with probability $p$. We write it as function: $$C_{p}: V \mapsto \set{a,b | a,b \in [0,1] \land a<b}$$.
@@ -457,10 +455,7 @@ But everyone knows coffee is so much better
 ### <span id=phi class='def'>Correlation</span>
 
 <div class="todo">
-
 **Goes here** · Pearson on ±1 data is the phi coefficient · pairwise-complete with ≥ 10 co-voters, so every cell rests on a different n · the ordering (average linkage on 1 − r) · Benjamini–Hochberg over all pairs
-
-
 </div>
 
 ### <span id=mcnemar class='def'>McNemar's test</span>
@@ -516,10 +511,16 @@ But everyone knows coffee is so much better
 
 </div>
 
-
-## Special Thanks
+## Appendix
+### Special Thanks
 - Anja, Max, Pawlo and Paul for helping with getting the link out there.
 - The Uni Würzburg Student Union for letting me market on their discord server.
 
-## AI Notice 
+### AI Notice 
 No AI was used during the writing of this text. However, AI assisted while building the webapp, helping with data analysation (Especially MCA) and consulting me on the mathematical research behind it. AI asisted by keeping track of project status and missing sections. I also automatically checked all my claims with AI.
+
+
+<div class="todo">
+Move References into appendix
+Make headings collapsable
+</div>
